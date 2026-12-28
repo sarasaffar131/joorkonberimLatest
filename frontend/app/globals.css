@@ -3969,3 +3969,35 @@ html,body,button,input,select,textarea,option,dialog,summary,code,pre,kbd,.rmdp-
 .discovery-rail{scrollbar-width:none;-ms-overflow-style:none}.discovery-rail::-webkit-scrollbar{display:none;width:0;height:0}
 /* Readable supplied Vazir typography across the whole site. */
 body{font-size:16px;font-weight:500}h1,h2{font-weight:500!important}h3,h4,strong,b{font-weight:700!important}p,li,label,input,textarea,select,button{font-weight:500}.header .nav-links>a{font-size:15px;font-weight:500}.footer a,.footer p,.footer span,.footer small{font-size:14px!important;font-weight:500}.button{font-size:14px!important}.sample-note{font-size:12px!important}
+
+/* Compact catalogue cards: keep complete artwork visible; never crop banner text. */
+.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.featured-section .editorial-tours>.reveal{min-width:0;height:100%}
+.featured-section .tour-card,.tour-results .tour-card{display:flex;flex-direction:column;justify-content:flex-start;position:relative;isolation:isolate;min-height:0;height:100%;padding:0 12px 12px;overflow:hidden;border-radius:12px;background:#fff;color:var(--ink);transform:none;box-shadow:0 4px 14px #173d4d13}
+.featured-section .tour-card .tour-photo,.tour-results .tour-card .tour-photo{position:relative;inset:auto;z-index:auto;width:calc(100% + 24px);margin:0 -12px 0;height:auto;aspect-ratio:16/10;border-radius:11px 11px 0 0;clip-path:none;background:#eef3ed;overflow:hidden}
+.featured-section .tour-photo img,.tour-results .tour-photo img{object-fit:contain!important;object-position:center;filter:none;transform:none!important}
+.featured-section .tour-photo:after,.tour-results .tour-photo:after{display:none}
+.featured-section .tour-card .tour-badge,.featured-section .tour-card .tour-photo-caption,.tour-results .tour-card .tour-badge,.tour-results .tour-card .tour-photo-caption{display:none}
+.featured-section .tour-card .favorite,.tour-results .tour-card .favorite{top:6px;left:6px;right:auto;width:28px;height:28px;opacity:.92}
+.featured-section .tour-card .tour-meta,.featured-section .tour-card h3,.featured-section .tour-card .tour-subtitle,.featured-section .tour-card .tour-price,.tour-results .tour-card .tour-meta,.tour-results .tour-card h3,.tour-results .tour-card .tour-subtitle,.tour-results .tour-card .tour-price{position:relative;margin-inline:0;color:var(--ink);overflow-wrap:anywhere;white-space:normal}
+.featured-section .tour-card .tour-meta,.tour-results .tour-card .tour-meta{margin-top:10px;font-size:11px;flex-wrap:wrap;gap:4px 8px}
+.featured-section .tour-card h3,.tour-results .tour-card h3{margin:7px 0 4px;font-size:15px;line-height:1.75}
+.featured-section .tour-card .tour-subtitle,.tour-results .tour-card .tour-subtitle{font-size:12px;line-height:1.7;margin-bottom:10px;display:block;-webkit-line-clamp:unset;overflow:visible}
+.featured-section .tour-card .tour-price,.tour-results .tour-card .tour-price{margin-top:auto;padding-top:9px;border-top:1px solid var(--line);flex-wrap:wrap;gap:6px}
+.featured-section .tour-card .tour-price small,.featured-section .tour-card .tour-price strong,.featured-section .tour-card .currency,.tour-results .tour-card .tour-price small,.tour-results .tour-card .tour-price strong,.tour-results .tour-card .currency{color:var(--ink)}
+.featured-section .tour-card .tour-price strong,.tour-results .tour-card .tour-price strong{font-size:16px}
+.featured-section .tour-card .circle-arrow,.tour-results .tour-card .circle-arrow{color:var(--forest);border-color:var(--line);background:#f0f5eb}
+@media (max-width:1180px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:850px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (max-width:480px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:1fr;gap:12px}.featured-section .tour-card,.tour-results .tour-card{padding-bottom:12px}}
+
+/* Keep the favorite control outside the artwork so it cannot cover printed text. */
+.featured-section .tour-card .tour-photo,.tour-results .tour-card .tour-photo{aspect-ratio:auto;height:auto;min-height:0;padding-top:30px;}
+.featured-section .tour-card .tour-photo>a,.tour-results .tour-card .tour-photo>a{display:block;position:relative;width:100%;aspect-ratio:16/10;}
+.featured-section .tour-card .tour-photo img,.tour-results .tour-card .tour-photo img{width:100%!important;height:100%!important;}
+.featured-section .tour-card .favorite,.tour-results .tour-card .favorite{top:2px;left:6px;}
+
+/* Full tour detail artwork: retain every edge and leave metadata below. */
+.container>.detail-cover:has(+.detail-grid){height:auto;aspect-ratio:16/9;max-height:70vh;background:#eef3ed;border-radius:12px;}
+.container>.detail-cover:has(+.detail-grid)>img{object-fit:contain!important;object-position:center;}
+.container>.detail-cover:has(+.detail-grid):after,.container>.detail-cover:has(+.detail-grid) .cover-label{display:none;}
