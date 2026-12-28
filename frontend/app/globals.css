@@ -3990,3 +3990,9 @@ body{font-size:16px;font-weight:500}h1,h2{font-weight:500!important}h3,h4,strong
 @media (max-width:1180px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:850px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:480px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:1fr;gap:12px}.featured-section .tour-card,.tour-results .tour-card{padding-bottom:12px}}
+
+/* Keep the favorite control outside the artwork so it cannot cover printed text. */
+.featured-section .tour-card .tour-photo,.tour-results .tour-card .tour-photo{aspect-ratio:auto;height:auto;min-height:0;padding-top:30px;}
+.featured-section .tour-card .tour-photo>a,.tour-results .tour-card .tour-photo>a{display:block;position:relative;width:100%;aspect-ratio:16/10;}
+.featured-section .tour-card .tour-photo img,.tour-results .tour-card .tour-photo img{width:100%!important;height:100%!important;}
+.featured-section .tour-card .favorite,.tour-results .tour-card .favorite{top:2px;left:6px;}
