@@ -3996,3 +3996,8 @@ body{font-size:16px;font-weight:500}h1,h2{font-weight:500!important}h3,h4,strong
 .featured-section .tour-card .tour-photo>a,.tour-results .tour-card .tour-photo>a{display:block;position:relative;width:100%;aspect-ratio:16/10;}
 .featured-section .tour-card .tour-photo img,.tour-results .tour-card .tour-photo img{width:100%!important;height:100%!important;}
 .featured-section .tour-card .favorite,.tour-results .tour-card .favorite{top:2px;left:6px;}
+
+/* Full tour detail artwork: retain every edge and leave metadata below. */
+.container>.detail-cover:has(+.detail-grid){height:auto;aspect-ratio:16/9;max-height:70vh;background:#eef3ed;border-radius:12px;}
+.container>.detail-cover:has(+.detail-grid)>img{object-fit:contain!important;object-position:center;}
+.container>.detail-cover:has(+.detail-grid):after,.container>.detail-cover:has(+.detail-grid) .cover-label{display:none;}
