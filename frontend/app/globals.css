@@ -4193,3 +4193,24 @@ body {
 .hero-photo .transport-tabs button{font-size:11px;padding-inline:8px;gap:3px}
 }
 @media(prefers-reduced-motion:reduce){.hero-photo .slide,.hero-photo .slide img,.marquee>div{animation:none!important;transition:none!important}}
+
+
+/* Compact tour catalog; preserve complete artwork in both listings and detail view. */
+.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;align-items:start!important}
+.editorial-tours .tour-card{padding:9px!important;min-height:0!important;height:auto!important;gap:5px!important;justify-content:flex-start!important}
+.editorial-tours .tour-card .tour-photo{display:grid!important;grid-template-columns:1fr auto auto;align-items:center;gap:5px!important;overflow:visible!important;height:auto!important;aspect-ratio:auto!important;background:none!important}
+.editorial-tours .tour-card .tour-photo>a{grid-column:1/-1;width:100%!important;min-height:0!important;display:block!important;position:static!important;height:auto!important}
+.editorial-tours .tour-card .tour-photo img{display:block!important;position:static!important;width:100%!important;height:auto!important;max-height:235px!important;object-fit:contain!important;background:#143b3c;border-radius:6px}
+.editorial-tours .tour-card .tour-badge,.editorial-tours .tour-card .tour-photo-caption,.editorial-tours .tour-card .favorite{position:static!important;margin:0!important;transform:none!important}
+.editorial-tours .tour-card .tour-meta{margin:0!important;font-size:12px!important;line-height:1.55!important;gap:4px!important;flex-wrap:wrap!important}
+.editorial-tours .tour-card h3{margin:0!important;font-size:16px!important;line-height:1.65!important;white-space:normal!important;overflow:visible!important;display:block!important}
+.editorial-tours .tour-card .tour-subtitle{margin:0!important;font-size:12px!important;line-height:1.6!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+.editorial-tours .tour-card .tour-card-services{display:none!important}
+.editorial-tours .tour-card .tour-price{padding-top:7px!important;margin:0!important;gap:5px!important;flex-wrap:wrap!important;line-height:1.5!important}
+.editorial-tours .tour-card .tour-card-link{padding:8px 10px!important;font-size:12px!important;min-height:0!important}
+.detail-cover{display:flex!important;flex-direction:column!important;max-width:1080px!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;aspect-ratio:auto!important}
+.detail-cover img{display:block!important;position:static!important;max-width:100%!important;width:auto!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+.detail-cover .cover-label{position:static!important;align-self:flex-start!important;transform:none!important}
+.detail-cover:before,.detail-cover:after{display:none!important}
+@media(max-width:1000px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.featured-section .editorial-tours,.tour-results .editorial-tours{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.editorial-tours .tour-card .tour-photo img{max-height:420px!important}.editorial-tours .tour-card h3{font-size:17px!important}.editorial-tours .tour-card .tour-subtitle{font-size:13px!important}}
