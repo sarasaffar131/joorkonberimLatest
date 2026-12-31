@@ -31,28 +31,38 @@ for asset in files:
                 offset = pos + nearby.index(needle)
                 if offset not in [m[1] for m in matches if m[0]==asset]:
                     matches.append((asset,offset,stage))
-assert len(matches) == 1, f"Unique homepage list not identified: {[(x[0],x[1]) for x in matches]}"
-asset, pos, staged = matches[0]
-old = staged.read_bytes()
+# Restrict to precisely the homepage scripts observed in the public HTML.
+active = {'0vubseup2q6jw.js', '3nc79esbiqg5d.js', '2r9ffgd1p0gqz.js'}
+matches = [m for m in matches if Path(m[0]).name in active]
+assert len(matches) == len(active) and {Path(m[0]).name for m in matches} == active
 config = Path(config_path)
 conf = config.read_text()
-assert conf.count('sub_filter_once off;') == 1 and Path(asset).name not in conf
-config_new = conf.replace('sub_filter_once off;','sub_filter_once off;\n        sub_filter "'+Path(asset).name+'" "'+Path(asset).name+'?v=20261231-catalog12";')
-patched = old[:pos] + old[pos:].replace(needle,b'.slice(0,12).map(',1)
+assert conf.count('sub_filter_once off;') == 1
+assert not any(n in conf for n in active)
+conf_new = conf.replace('sub_filter_once off;','sub_filter_once off;'+''.join('\n        sub_filter "'+n+'" "'+n+'?v=20261231-catalog12";' for n in sorted(active)))
 (backup/'tour-ui.tsx').write_bytes(source_old)
 (backup/'nginx.conf').write_text(conf)
-(backup/'patched.js').write_bytes(patched)
+stages = []
+for asset,pos,staged in matches:
+    old = staged.read_bytes()
+    assert old[pos:pos+len(needle)] == needle
+    patched = old[:pos] + old[pos:].replace(needle,b'.slice(0,12).map(',1)
+    path = backup/('patched-'+Path(asset).name)
+    path.write_bytes(patched)
+    stages.append((asset,staged,path))
 try:
-    run('docker','cp',str(backup/'patched.js'),container+':'+asset)
+    for asset,staged,path in stages:
+        run('docker','cp',str(path),container+':'+asset)
     source.write_bytes(source_old.replace(source_needle,b'filtered.slice(0, 12).map'))
-    config.write_text(config_new)
+    config.write_text(conf_new)
     run('nginx','-t')
     run('systemctl','reload','nginx')
 except Exception:
-    run('docker','cp',str(staged),container+':'+asset)
+    for asset,staged,path in stages:
+        run('docker','cp',str(staged),container+':'+asset)
     source.write_bytes(source_old)
     config.write_text(conf)
     run('nginx','-t')
     run('systemctl','reload','nginx')
     raise
-print('CATALOG COUNT DEPLOYED',Path(asset).name,'backup:',backup)
+print('CATALOG COUNT DEPLOYED',sorted(active),'backup:',backup)
