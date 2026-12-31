@@ -170,7 +170,7 @@ export function FeaturedTours() {
         </p>
       )}
       <div className="editorial-tours">
-        {filtered.slice(0, 6).map((t, i) => (
+        {filtered.slice(0, 12).map((t, i) => (
           <Reveal key={t.id}>
             <TourCard tour={t} index={i} />
           </Reveal>
